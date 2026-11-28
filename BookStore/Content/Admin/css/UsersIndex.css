@@ -331,3 +331,39 @@
         color: #858b9a !important;
         text-align: center;
     }
+
+/* ===== PHÂN TRANG ===== */
+
+.users-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+    .users-pagination .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #454e83;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+        .users-pagination .page-link:hover {
+            background-color: #DCE1F4;
+        }
+
+        .users-pagination .page-link.active {
+            background-color: #454e83;
+            border-color: #454e83;
+            color: #ffffff;
+            font-weight: 600;
+        }

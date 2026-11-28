@@ -17,8 +17,7 @@
             <p>Nhập thông tin sách để thêm vào cửa hàng.</p>
         </div>
 
-        <a href="@Url.Action("Index", "Books", new { area = "Admin" })"
-           class="btn-back">
+        <a href="@Url.Action("Index", "Books", new { area = "Admin" })" class="btn-back">
             <i class="fa-solid fa-arrow-left"></i>
             Quay lại danh sách
         </a>
@@ -95,11 +94,7 @@
                 <div class="form-field">
                     <label for="imageFile">Ảnh bìa sách</label>
 
-                    <input type="file"
-                           id="imageFile"
-                           name="imageFile"
-                           class="form-control"
-                           accept=".jpg,.jpeg,.png,.webp" />
+                    <input type="file" id="imageFile" name="imageFile" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
 
                     @Html.ValidationMessage("imageFile", "", new { @class = "field-error" })
 

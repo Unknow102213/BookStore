@@ -57,7 +57,17 @@
             </div>
         </div>
 
-        <div class="dashboard-card revenue-card">
+        <div class="dashboard-card">
+            <div class="dashboard-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <div>
+                <h3>Số lượt đánh giá</h3>
+                <p>@ViewBag.ReviewCount</p>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
             <div class="dashboard-icon">
                 <i class="fa-solid fa-wallet"></i>
             </div>
@@ -66,6 +76,5 @@
                 <p>@String.Format("{0:N0} đ", ViewBag.TotalRevenue)</p>
             </div>
         </div>
-
     </div>
 </div>

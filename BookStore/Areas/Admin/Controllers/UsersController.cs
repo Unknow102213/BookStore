@@ -19,9 +19,10 @@ namespace BookStore.Areas.Admin.Controllers
                 && Convert.ToInt32(Session["UserID"]) == 1;
         }
         // GET: Admin/Users
-        // GET: Admin/Users
-        public ActionResult Index(string role, string searchString)
+        public ActionResult Index(string role, string searchString, int page = 1)
         {
+            int pageSize = 10;
+
             // Thống kê tài khoản
             ViewBag.UserCount = db.Users.Count();
             ViewBag.CustomerCount = db.Users.Count(u => u.Role == "C");
@@ -52,13 +53,39 @@ namespace BookStore.Areas.Admin.Controllers
                 );
             }
 
-            // Giữ lại thông tin tìm kiếm và tab đang chọn
+            // Tổng số tài khoản sau khi lọc và tìm kiếm
+            int totalUsers = users.Count();
+
+            // Tổng số trang
+            int totalPages = (int)Math.Ceiling(
+                (double)totalUsers / pageSize);
+
+            // Kiểm tra số trang hợp lệ
+            if (page < 1)
+            {
+                page = 1;
+            }
+
+            if (totalPages > 0 && page > totalPages)
+            {
+                page = totalPages;
+            }
+
+            // Sắp xếp và lấy tài khoản của trang hiện tại
+            var userList = users
+                .OrderBy(u => u.UserID)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Giữ lại thông tin tìm kiếm, tab và phân trang
             ViewBag.CurrentRole = role;
             ViewBag.SearchString = searchString;
+            ViewBag.TotalUsers = totalUsers;
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
 
-            users = users.OrderBy(u => u.UserID);
-
-            return View(users.ToList());
+            return View(userList);
         }
 
         // GET: Admin/Users/Details/5

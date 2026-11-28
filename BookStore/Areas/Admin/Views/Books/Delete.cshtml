@@ -1,4 +1,5 @@
-﻿@model BookStore.Models.Book
+﻿
+@model BookStore.Models.Book
 
 @{
     ViewBag.Title = "Xóa sách";
@@ -24,16 +25,33 @@
     </div>
 
     <div class="book-delete-card">
-        <div class="delete-warning">
-            <div class="warning-icon">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
 
-            <div>
-                <h3>Bạn có chắc chắn muốn xóa sách này?</h3>
-                <p>Hãy kiểm tra thông tin trước khi xác nhận.</p>
+        @if (ViewBag.CanDelete == true)
+        {
+            <div class="delete-warning">
+                <div class="warning-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div>
+                    <h3>Bạn có chắc chắn muốn xóa sách này?</h3>
+                    <p>Hãy kiểm tra thông tin trước khi xác nhận.</p>
+                </div>
             </div>
-        </div>
+        }
+        else
+        {
+            <div class="delete-warning">
+                <div class="warning-icon">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+
+                <div>
+                    <h3>Không thể xóa sách này</h3>
+                    <p>@ViewBag.DeleteMessage</p>
+                </div>
+            </div>
+        }
 
         <div class="delete-book-info">
             <div class="delete-book-cover">
@@ -77,28 +95,47 @@
             </div>
         </div>
 
-        <div class="delete-notice">
-            <i class="fa-solid fa-circle-info"></i>
-            <span>Không thể khôi phục thông tin sau khi xóa. Nếu sách đã được sử dụng trong đơn hàng hoặc dữ liệu liên quan, hệ thống có thể không cho phép xóa.</span>
-        </div>
-
-        @using (Html.BeginForm("Delete", "Books",
-            new { area = "Admin", id = Model.BookID },
-            FormMethod.Post))
+        @if (ViewBag.CanDelete == true)
         {
-            @Html.AntiForgeryToken()
+            <div class="delete-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>
+                    Nếu sách đang nằm trong giỏ hàng của khách hàng,
+                    hệ thống sẽ tự động xóa sách khỏi tất cả giỏ hàng.
+                    Các sản phẩm khác vẫn được giữ nguyên.
+                </span>
+            </div>
 
-            <div class="book-delete-actions">
-                <a href="@Url.Action("Index", "Books", new { area = "Admin" })"
-                   class="btn-cancel">
-                    Hủy
-                </a>
+            using (Html.BeginForm("Delete", "Books",
+                new { area = "Admin", id = Model.BookID },
+                FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
 
-                <button type="submit" class="btn-confirm-delete">
-                    <i class="fa-solid fa-trash"></i>
-                    Xác nhận xóa
-                </button>
+                <div class="book-delete-actions">
+                    <a href="@Url.Action("Index", "Books", new { area = "Admin" })"
+                       class="btn-cancel">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn-confirm-delete">
+                        <i class="fa-solid fa-trash"></i>
+                        Xác nhận xóa
+                    </button>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="delete-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>
+                    Bạn không thể xóa sách này để đảm bảo
+                    tính toàn vẹn dữ liệu và lịch sử hoạt động của hệ thống.
+                    Bạn có thể chuyển sách sang trạng thái ngừng kinh doanh.
+                </span>
             </div>
         }
+
     </div>
 </div>

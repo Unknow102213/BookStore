@@ -40,7 +40,7 @@
                     <input type="text"
                            name="searchString"
                            value="@ViewBag.SearchString"
-                           placeholder="Nhập tên sách hoặc tên tác giả..." />
+                           placeholder="Nhập thông tin sách bạn cần tìm..." />
                 </div>
 
                 <button type="submit" class="btn-admin-search">
@@ -180,4 +180,59 @@
             </tbody>
         </table>
     </div>
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="books-pagination">
+
+            @if (ViewBag.CurrentPage > 1)
+            {
+                @Html.ActionLink(
+                    "«",
+                    "Index",
+                    new
+                    {
+                        searchString = ViewBag.SearchString,
+                        page = ViewBag.CurrentPage - 1
+                    },
+                    new { @class = "page-link" }
+                )
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                if (i == ViewBag.CurrentPage)
+                {
+                    <span class="page-link active">@i</span>
+                }
+                else
+                {
+                    @Html.ActionLink(
+                        i.ToString(),
+                        "Index",
+                        new
+                        {
+                            searchString = ViewBag.SearchString,
+                            page = i
+                        },
+                        new { @class = "page-link" }
+                    )
+                }
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                @Html.ActionLink(
+                    "»",
+                    "Index",
+                    new
+                    {
+                        searchString = ViewBag.SearchString,
+                        page = ViewBag.CurrentPage + 1
+                    },
+                    new { @class = "page-link" }
+                )
+            }
+
+        </nav>
+    }
 </div>

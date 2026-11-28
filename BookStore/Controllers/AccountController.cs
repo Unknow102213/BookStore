@@ -84,8 +84,7 @@ namespace BookStore.Controllers
 
             if (emailExists)
             {
-                ModelState.AddModelError("Email",
-                    "Email này đã được đăng ký.");
+                ModelState.AddModelError("Email", "Email này đã được đăng ký.");
                 return View(model);
             }
 
@@ -138,8 +137,7 @@ namespace BookStore.Controllers
                 return View();
             }
 
-            TempData["Success"] =
-                "Email hợp lệ. Chức năng đặt lại mật khẩu sẽ được bổ sung sau.";
+            TempData["Success"] ="Email hợp lệ. Chức năng đặt lại mật khẩu sẽ được bổ sung sau.";
 
             return RedirectToAction("ForgotPassword");
         }
@@ -161,10 +159,7 @@ namespace BookStore.Controllers
             }
 
             return View(user);
-        }
-
-        // POST: Account/EditProfile
-
+        }        
 
         // POST: Account/EditProfile
         [HttpPost]

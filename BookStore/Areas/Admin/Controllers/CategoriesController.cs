@@ -10,10 +10,12 @@ namespace BookStore.Areas.Admin.Controllers
     public class CategoriesController : Controller
     {
         private BookStoreEntities db = new BookStoreEntities();
-
+       
         // GET: Admin/Categories
-        public ActionResult Index(string searchString)
+        public ActionResult Index(string searchString, int page = 1)
         {
+            int pageSize = 10;
+
             // Tổng số thể loại trong database
             ViewBag.CategoryCount = db.Categories.Count();
 
@@ -29,10 +31,38 @@ namespace BookStore.Areas.Admin.Controllers
                     c.CategoryName.Contains(searchString));
             }
 
-            // Giữ lại từ khóa tìm kiếm
-            ViewBag.SearchString = searchString;
+            // Tổng số thể loại sau khi tìm kiếm
+            int totalCategories = categories.Count();
 
-            return View(categories.ToList());
+            // Tổng số trang
+            int totalPages = (int)Math.Ceiling(
+                (double)totalCategories / pageSize);
+
+            // Kiểm tra số trang hợp lệ
+            if (page < 1)
+            {
+                page = 1;
+            }
+
+            if (totalPages > 0 && page > totalPages)
+            {
+                page = totalPages;
+            }
+
+            // Lấy danh sách thể loại của trang hiện tại
+            var categoryList = categories
+                .OrderBy(c => c.CategoryID)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Lưu thông tin tìm kiếm và phân trang
+            ViewBag.SearchString = searchString;
+            ViewBag.TotalCategories = totalCategories;
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+
+            return View(categoryList);
         }
 
 

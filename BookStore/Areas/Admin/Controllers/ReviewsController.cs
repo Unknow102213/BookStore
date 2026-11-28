@@ -13,8 +13,10 @@ namespace BookStore.Areas.Admin.Controllers
         private BookStoreEntities db = new BookStoreEntities();
 
         // GET: Admin/Reviews
-        public ActionResult Index(string searchString)
+        public ActionResult Index(string searchString, int page = 1)
         {
+            int pageSize = 10;
+
             // Tổng số đánh giá trong hệ thống
             ViewBag.ReviewCount = db.Reviews.Count();
 
@@ -38,12 +40,39 @@ namespace BookStore.Areas.Admin.Controllers
                 );
             }
 
-            // Giữ lại từ khóa tìm kiếm
-            ViewBag.SearchString = searchString;
+            // Tổng số đánh giá sau khi tìm kiếm
+            int totalReviews = reviews.Count();
 
-            return View(reviews
+            // Tổng số trang
+            int totalPages = (int)Math.Ceiling(
+                (double)totalReviews / pageSize);
+
+            // Kiểm tra số trang hợp lệ
+            if (page < 1)
+            {
+                page = 1;
+            }
+
+            if (totalPages > 0 && page > totalPages)
+            {
+                page = totalPages;
+            }
+
+            // Lấy danh sách đánh giá của trang hiện tại
+            var reviewList = reviews
                 .OrderByDescending(r => r.CreatedAt)
-                .ToList());
+                .ThenByDescending(r => r.ReviewID)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Lưu thông tin tìm kiếm và phân trang
+            ViewBag.SearchString = searchString;
+            ViewBag.TotalReviews = totalReviews;
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+
+            return View(reviewList);
         }
 
         // GET: Admin/Reviews/Details/5

@@ -126,4 +126,58 @@
             </tbody>
         </table>
     </div>
+
+    @* Phân trang *@
+    @if (ViewBag.TotalPages > 1)
+    {
+        <nav class="categories-pagination">
+
+            @if (ViewBag.CurrentPage > 1)
+            {
+                @Html.ActionLink(
+                    "«",
+                    "Index",
+                    new
+                    {
+                        searchString = ViewBag.SearchString,
+                        page = ViewBag.CurrentPage - 1
+                    },
+                    new { @class = "page-link" })
+            }
+
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+            {
+                if (i == ViewBag.CurrentPage)
+                {
+                    <span class="page-link active">@i</span>
+                }
+                else
+                {
+                    @Html.ActionLink(
+                        i.ToString(),
+                        "Index",
+                        new
+                        {
+                            searchString = ViewBag.SearchString,
+                            page = i
+                        },
+                        new { @class = "page-link" })
+                }
+            }
+
+            @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+            {
+                @Html.ActionLink(
+                    "»",
+                    "Index",
+                    new
+                    {
+                        searchString = ViewBag.SearchString,
+                        page = ViewBag.CurrentPage + 1
+                    },
+                    new { @class = "page-link" })
+            }
+
+        </nav>
+    }
 </div>

@@ -75,14 +75,14 @@
 
                 <div class="form-field">
                     @Html.LabelFor(model => model.Price, "Giá bán (VNĐ)")
-                    @Html.TextBoxFor(model => model.Price, new
-                    {
-                        @class = "form-control",
-                        type = "number",
-                        min = "0",
-                        step = "0.01",
-                        placeholder = "Nhập giá bán..."
-                    })
+                    @Html.TextBoxFor(model => model.Price, "{0:0.##}", new
+               {
+                   @class = "form-control",
+                   type = "number",
+                   min = "0",
+                   step = "1",
+                   placeholder = "Nhập giá bán..."
+               })
                     @Html.ValidationMessageFor(model => model.Price, "", new { @class = "field-error" })
                 </div>
 

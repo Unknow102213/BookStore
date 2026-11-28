@@ -91,15 +91,6 @@
         box-shadow: 0 0 0 3px rgba(105, 118, 184, 0.12);
     }
 
-.order-edit-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-.order-edit-full {
-    grid-column: 1 / -1;
-}
-
 .order-edit-validation,
 .order-edit-error {
     color: #b42318;

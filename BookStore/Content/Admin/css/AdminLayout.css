@@ -16,8 +16,8 @@ body {
 
 /* Khung bố cục chính */
 .admin-wrapper {
-    display: flex !important;
-    flex-direction: row !important;
+    display: flex;
+    flex-direction: row;
     align-items: stretch;
     width: 100%;
     min-height: 100vh;
@@ -43,32 +43,13 @@ body {
     border-bottom: 1px solid #eef0f5;
 }
 
-.admin-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    background: #DCE1F4;
-    color: #454e83;
-    font-size: 20px;
-}
-
-.admin-brand h2 {
-    margin: 0 0 5px;
-    font-size: 16px;
-}
-
 .admin-brand span {
     color: #7b8193;
     font-size: 10px;
     letter-spacing: 1px;
 }
 
-.admin-sidebar-title,
-.admin-menu-title {
+.admin-sidebar-title {
     padding: 25px 20px 10px;
     color: #9298a8;
     font-size: 11px;
@@ -110,17 +91,7 @@ body {
             background: #DCE1F4;
             color: #343e76;
             font-weight: bold;
-        }
-
-        .admin-nav a.admin-nav-disabled {
-            color: #858b9a;
-            cursor: default;
-        }
-
-            .admin-nav a.admin-nav-disabled:hover {
-                background: transparent;
-                color: #858b9a;
-            }
+        }        
 
 /* Khu vực nội dung bên phải */
 .admin-main {
@@ -132,8 +103,7 @@ body {
 }
 
 /* Thanh đầu trang */
-.admin-header,
-.admin-topbar {
+.admin-header{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -150,36 +120,6 @@ body {
     font-weight: 700;
 }
 
-.admin-header-right {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #454e83;
-    font-size: 14px;
-}
-
-.admin-topbar h1 {
-    margin: 0 0 7px;
-    font-size: 23px;
-}
-
-.admin-topbar p {
-    margin: 0;
-    color: #858b9a;
-    font-size: 13px;
-}
-
-.admin-topbar-label {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 14px;
-    border-radius: 20px;
-    background: #f0f1fa;
-    color: #454e83;
-    font-size: 13px;
-    white-space: nowrap;
-}
 .admin-user-menu {
     position: relative;
 }

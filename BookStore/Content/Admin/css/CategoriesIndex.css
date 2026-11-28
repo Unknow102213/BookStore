@@ -112,10 +112,6 @@
     width: auto;
 }
 
-.column-status {
-    width: 200px;
-}
-
 .column-actions {
     width: 180px;
     text-align: center !important;
@@ -145,11 +141,6 @@
     background: #e4f6eb;
 }
 
-.status-inactive {
-    color: #a34a4a;
-    background: #fbe9e9;
-}
-
 .category-actions {
     display: flex;
     align-items: center;
@@ -167,26 +158,6 @@
     text-decoration: none;
     transition: background-color 0.2s ease;
 }
-
-.btn-edit {
-    color: #5967a5;
-    background: #edf0ff;
-}
-
-    .btn-edit:hover {
-        color: #ffffff;
-        background: #5967a5;
-    }
-
-.btn-details {
-    color: #277d91;
-    background: #e5f6f8;
-}
-
-    .btn-details:hover {
-        color: #ffffff;
-        background: #277d91;
-    }
 
 .btn-delete {
     color: #c65b5b;
@@ -237,3 +208,39 @@
     background: #fbe9e9;
     border: 1px solid #f2caca;
 }
+
+/* ===== PHÂN TRANG ===== */
+
+.categories-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+}
+
+    .categories-pagination .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 36px;
+        height: 36px;
+        padding: 0 10px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #454e83;
+        font-size: 14px;
+        text-decoration: none;
+    }
+
+        .categories-pagination .page-link:hover {
+            background-color: #DCE1F4;
+        }
+
+        .categories-pagination .page-link.active {
+            background-color: #454e83;
+            border-color: #454e83;
+            color: #ffffff;
+            font-weight: 600;
+        }

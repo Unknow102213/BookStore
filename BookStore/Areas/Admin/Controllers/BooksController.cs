@@ -13,32 +13,64 @@ namespace BookStore.Areas.Admin.Controllers
 {
     public class BooksController : Controller
     {
-        private BookStoreEntities db = new BookStoreEntities();        
+        private BookStoreEntities db = new BookStoreEntities();
 
         // GET: Admin/Books
-        public ActionResult Index(string searchString)
+        public ActionResult Index(string searchString, int page = 1)
         {
-            // Tổng số sách trong hệ thống
-            ViewBag.BookCount = db.Books.Count();
+            // Số sách hiển thị trên mỗi trang
+            int pageSize = 10;
 
             // Lấy danh sách sách
             var books = db.Books.Include(b => b.Category);
 
-            // Tìm theo tên sách hoặc tên tác giả
+            // Tìm kiếm sách
             if (!String.IsNullOrWhiteSpace(searchString))
             {
                 searchString = searchString.Trim();
 
                 books = books.Where(b =>
+                    b.BookID.ToString().Contains(searchString) ||
                     b.Title.Contains(searchString) ||
-                    (b.AuthorName != null && b.AuthorName.Contains(searchString))
+                    (b.AuthorName != null && b.AuthorName.Contains(searchString)) ||
+                    b.Category.CategoryName.Contains(searchString)
                 );
             }
 
-            // Giữ lại từ khóa tìm kiếm trên giao diện
-            ViewBag.SearchString = searchString;
+            // Đếm tổng số sách sau khi tìm kiếm
+            int totalBooks = books.Count();
 
-            return View(books.ToList());
+            // Tính tổng số trang
+            int totalPages = (int)Math.Ceiling(
+                (double)totalBooks / pageSize
+            );
+
+            // Kiểm tra trang hợp lệ
+            if (page < 1)
+            {
+                page = 1;
+            }
+
+            if (totalPages > 0 && page > totalPages)
+            {
+                page = totalPages;
+            }
+
+            // Sắp xếp và lấy sách của trang hiện tại
+            var bookList = books
+                .OrderBy(b => b.BookID)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Lưu thông tin để hiển thị trên View
+            ViewBag.BookCount = db.Books.Count();
+            ViewBag.TotalBooks = totalBooks;
+            ViewBag.SearchString = searchString;
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+
+            return View(bookList);
         }
 
 
@@ -233,6 +265,7 @@ namespace BookStore.Areas.Admin.Controllers
             return View(book);
         }
 
+
         // GET: Admin/Books/Delete/5
         public ActionResult Delete(int? id)
         {
@@ -240,13 +273,40 @@ namespace BookStore.Areas.Admin.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+
             Book book = db.Books.Find(id);
+
             if (book == null)
             {
                 return HttpNotFound();
             }
+
+            // Kiểm tra sách đã từng được mua chưa
+            bool hasOrder = db.OrderDetails.Any(
+                od => od.BookID == id
+            );
+
+            // Kiểm tra sách đã có đánh giá chưa
+            bool hasReview = db.Reviews.Any(
+                r => r.BookID == id
+            );
+
+            ViewBag.CanDelete = !hasOrder && !hasReview;
+
+            if (hasOrder)
+            {
+                ViewBag.DeleteMessage =
+                    "Không thể xóa sách vì sách đã phát sinh đơn hàng.";
+            }
+            else if (hasReview)
+            {
+                ViewBag.DeleteMessage =
+                    "Không thể xóa sách vì sách đã có đánh giá.";
+            }
+
             return View(book);
         }
+
 
         // POST: Admin/Books/Delete/5
         [HttpPost, ActionName("Delete")]
@@ -260,11 +320,41 @@ namespace BookStore.Areas.Admin.Controllers
                 return HttpNotFound();
             }
 
+            // Kiểm tra lịch sử mua hàng
+            bool hasOrder = db.OrderDetails.Any(
+                od => od.BookID == id
+            );
+
+            // Kiểm tra đánh giá
+            bool hasReview = db.Reviews.Any(
+                r => r.BookID == id
+            );
+            
+            // Không cho phép xóa sách đã bán hoặc có đánh giá
+            if (hasOrder || hasReview)
+            {
+                return RedirectToAction("Delete", new { id = id });
+            }
+
+            // Lấy tất cả sản phẩm này trong giỏ hàng của khách
+            var cartItems = db.CartItems
+                .Where(ci => ci.BookID == id)
+                .ToList();
+
+            // Xóa sách khỏi tất cả giỏ hàng
+            db.CartItems.RemoveRange(cartItems);
+
+            // Xóa sách khỏi database
             db.Books.Remove(book);
+
+            // Lưu thay đổi
             db.SaveChanges();
+
+            TempData["Success"] = "Xóa sách thành công.";
 
             return RedirectToAction("Index");
         }
+
 
         protected override void Dispose(bool disposing)
         {

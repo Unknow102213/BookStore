@@ -13,10 +13,12 @@ namespace BookStore.Areas.Admin.Controllers
     public class OrdersController : Controller
     {
         private BookStoreEntities db = new BookStoreEntities();
-
+        
         // GET: Admin/Orders
-        public ActionResult Index(string searchString)
+        public ActionResult Index(string searchString, int page = 1)
         {
+            int pageSize = 10;
+
             // Tổng số đơn hàng trong hệ thống
             ViewBag.OrderCount = db.Orders.Count();
 
@@ -38,10 +40,39 @@ namespace BookStore.Areas.Admin.Controllers
                 );
             }
 
-            // Giữ lại từ khóa tìm kiếm
-            ViewBag.SearchString = searchString;
+            // Tổng số đơn hàng sau khi tìm kiếm
+            int totalOrders = orders.Count();
 
-            return View(orders.OrderByDescending(o => o.OrderDate).ToList());
+            // Tổng số trang
+            int totalPages = (int)Math.Ceiling(
+                (double)totalOrders / pageSize);
+
+            // Kiểm tra số trang hợp lệ
+            if (page < 1)
+            {
+                page = 1;
+            }
+
+            if (totalPages > 0 && page > totalPages)
+            {
+                page = totalPages;
+            }
+
+            // Lấy danh sách đơn hàng của trang hiện tại
+            var orderList = orders
+                .OrderByDescending(o => o.OrderDate)
+                .ThenByDescending(o => o.OrderID)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+
+            // Lưu thông tin tìm kiếm và phân trang
+            ViewBag.SearchString = searchString;
+            ViewBag.TotalOrders = totalOrders;
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalPages = totalPages;
+
+            return View(orderList);
         }
 
         // GET: Admin/Orders/Details/5

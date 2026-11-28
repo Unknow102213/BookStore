@@ -9,7 +9,6 @@ namespace BookStore.Areas.Admin.Controllers
 {
     public class HomesController : Controller
     {
-        // GET: Admin/Homes
         private BookStoreEntities db = new BookStoreEntities();
 
         // GET: Admin/Home
@@ -26,6 +25,9 @@ namespace BookStore.Areas.Admin.Controllers
 
             // Tổng số đơn hàng
             ViewBag.OrderCount = db.Orders.Count();
+
+            // Tổng số lượt đánh giá
+            ViewBag.ReviewCount = db.Reviews.Count();
 
             // Tổng doanh thu từ đơn đã thanh toán
             ViewBag.TotalRevenue = db.Orders

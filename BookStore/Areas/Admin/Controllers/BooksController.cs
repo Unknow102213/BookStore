@@ -242,6 +242,18 @@ namespace BookStore.Areas.Admin.Controllers
                 bookInDatabase.Description = book.Description;
                 bookInDatabase.Price = book.Price;
                 bookInDatabase.StockQuantity = book.StockQuantity;
+                // Kiểm tra sách chuyển từ đang kinh doanh sang ngừng kinh doanh
+                if (bookInDatabase.IsActive && !book.IsActive)
+                {
+                    // Lấy sách này khỏi tất cả giỏ hàng
+                    var cartItems = db.CartItems
+                        .Where(ci => ci.BookID == book.BookID)
+                        .ToList();
+
+                    db.CartItems.RemoveRange(cartItems);
+                }
+
+                // Cập nhật trạng thái kinh doanh
                 bookInDatabase.IsActive = book.IsActive;
 
                 // Chỉ cập nhật ảnh nếu Admin chọn ảnh mới

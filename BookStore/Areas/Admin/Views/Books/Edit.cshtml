@@ -49,7 +49,8 @@
                     @Html.TextBoxFor(model => model.Title, new
                     {
                         @class = "form-control",
-                        placeholder = "Nhập tên sách..."
+                        placeholder = "Nhập tên sách...",
+                        maxlength = "100"
                     })
                     @Html.ValidationMessageFor(model => model.Title, "", new { @class = "field-error" })
                 </div>
@@ -68,7 +69,8 @@
                     @Html.TextBoxFor(model => model.AuthorName, new
                     {
                         @class = "form-control",
-                        placeholder = "Nhập tên tác giả..."
+                        placeholder = "Nhập tên tác giả...",
+                        maxlength = "50"
                     })
                     @Html.ValidationMessageFor(model => model.AuthorName, "", new { @class = "field-error" })
                 </div>
@@ -81,7 +83,8 @@
                    type = "number",
                    min = "0",
                    step = "1",
-                   placeholder = "Nhập giá bán..."
+                   placeholder = "Nhập giá bán...",
+                   maxlength = "10"
                })
                     @Html.ValidationMessageFor(model => model.Price, "", new { @class = "field-error" })
                 </div>
@@ -94,7 +97,8 @@
                         type = "number",
                         min = "0",
                         step = "1",
-                        placeholder = "Nhập số lượng..."
+                        placeholder = "Nhập số lượng...",
+                        maxlength = "10"
                     })
                     @Html.ValidationMessageFor(model => model.StockQuantity, "", new { @class = "field-error" })
                 </div>
@@ -128,7 +132,8 @@
                     {
                         @class = "form-control description-input",
                         rows = "5",
-                        placeholder = "Nhập nội dung giới thiệu sách..."
+                        placeholder = "Nhập nội dung giới thiệu sách...",
+                        maxlength = "1000"
                     })
                     @Html.ValidationMessageFor(model => model.Description, "", new { @class = "field-error" })
                 </div>
